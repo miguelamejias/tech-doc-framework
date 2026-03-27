@@ -1,0 +1,106 @@
+# Guía de Estilo Documental
+
+Esta guía establece las reglas para mantener la consistencia en toda la documentación generada con este framework. Sigue estas pautas para asegurar que los documentos sean legibles, profesionales y fáciles de procesar por IA.
+
+## 1. Formato general
+
+- Todos los documentos deben estar en **Markdown** (.md).
+- Usar **UTF-8** como codificación.
+- Líneas en blanco para separar secciones.
+- Máximo 80 caracteres por línea (opcional, pero mejora la legibilidad en terminales y diff).
+
+## 2. Encabezados
+
+- Usar `#` para el título principal (solo uno por documento).
+- Jerarquía: `##`, `###`, `####` (no saltarse niveles).
+- Los encabezados deben ser descriptivos y cortos.
+
+## 3. Tablas
+
+- Usar tablas Markdown con alineación cuando sea necesario.
+- Incluir una fila de encabezado y separadores con `|---|`.
+
+Ejemplo:
+```markdown
+| Nombre | Tipo     | Descripción          |
+|--------|----------|----------------------|
+| id     | entero   | Identificador único  |
+
+## 4. Listas
+Usar - para listas no ordenadas.
+
+Usar 1. para listas ordenadas.
+
+Mantener consistencia en la puntuación (punto final opcional, pero igual en toda la lista).
+
+## 5. Diagramas Mermaid
+Todos los diagramas deben estar encerrados en bloques de código con la etiqueta mermaid.
+
+Usar sintaxis válida y comprobada.
+
+Incluir un título o leyenda antes del diagrama.
+
+Ejemplo:
+
+	graph TD
+	    A[Inicio] --> B{¿Decisión?}
+	    B -->|Sí| C[Acción]
+	    B -->|No| D[Fin]
+
+## 6. Énfasis
+Negrita para términos clave o acciones importantes.
+
+Cursiva para énfasis suave o palabras extranjeras.
+
+Código para comandos, nombres de archivos o fragmentos técnicos.
+
+## 7. Comentarios ocultos
+Usar comentarios HTML <!-- --> para notas internas que no deben aparecer en la versión final.
+
+Útil para instrucciones a documentalistas o para IA.
+
+Ejemplo:
+
+markdown
+<!-- TODO: Actualizar captura de pantalla cuando cambie la UI -->
+
+## 8. Enlaces
+Usar enlaces relativos para referencias internas del repositorio.
+
+Para enlaces externos, usar URL completas y descriptivas.
+
+## 9. Imágenes
+Almacenar en assets/ con nombres en minúsculas y guiones (ej. diagrama-flujo.png).
+
+Incluir texto alternativo descriptivo.
+
+## 10. Marcadores para IA
+Para facilitar el procesamiento automático, usa marcadores como [REQUISITO], [RIESGO], etc., al inicio de líneas relevantes.
+
+Ejemplo: [REQUISITO] RF-001: El sistema debe permitir login.
+
+Sigue esta guía en todas las contribuciones y documentos nuevos.
+
+
+---
+
+### **`.gitignore`**
+
+```gitignore
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos temporales
+*~
+*.log
+*.bak
+
+# Node (si se usara)
+node_modules/
